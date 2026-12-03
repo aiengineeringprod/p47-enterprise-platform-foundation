@@ -1,0 +1,2027 @@
+{
+  "components": {
+    "schemas": {
+      "AuditEventView": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "actor": {
+            "title": "Actor",
+            "type": "string"
+          },
+          "detail": {
+            "additionalProperties": true,
+            "title": "Detail",
+            "type": "object"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "allow",
+              "deny",
+              "replayed",
+              "unknown_outcome",
+              "error"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "policy_version": {
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "purpose": {
+            "default": "",
+            "description": "Purpose of use declared with the request; empty when none applied.",
+            "examples": [
+              "service_operations"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "reason_code": {
+            "title": "Reason Code",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "resource_id": {
+            "title": "Resource Id",
+            "type": "string"
+          },
+          "resource_type": {
+            "title": "Resource Type",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "occurred_at",
+          "actor",
+          "role",
+          "action",
+          "resource_type",
+          "resource_id",
+          "outcome",
+          "reason_code",
+          "policy_version",
+          "request_id",
+          "detail"
+        ],
+        "title": "AuditEventView",
+        "type": "object"
+      },
+      "BucketView": {
+        "properties": {
+          "available": {
+            "description": "Tokens available now (a request needs one whole token).",
+            "examples": [
+              42.5
+            ],
+            "title": "Available",
+            "type": "number"
+          },
+          "capacity": {
+            "description": "Maximum tokens the bucket holds.",
+            "examples": [
+              60
+            ],
+            "title": "Capacity",
+            "type": "number"
+          },
+          "refill_per_second": {
+            "description": "Tokens added per second, up to the capacity.",
+            "examples": [
+              10
+            ],
+            "title": "Refill Per Second",
+            "type": "number"
+          },
+          "retry_after": {
+            "description": "Seconds until one whole token is available; 0 when a request would pass.",
+            "title": "Retry After",
+            "type": "integer"
+          },
+          "scope": {
+            "enum": [
+              "tenant",
+              "caller"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "capacity",
+          "refill_per_second",
+          "available",
+          "retry_after"
+        ],
+        "title": "BucketView",
+        "type": "object"
+      },
+      "ConfigItemView": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "secret": {
+            "title": "Secret",
+            "type": "boolean"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "required": [
+          "path",
+          "value",
+          "source",
+          "secret"
+        ],
+        "title": "ConfigItemView",
+        "type": "object"
+      },
+      "ConfigView": {
+        "properties": {
+          "environment": {
+            "title": "Environment",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConfigItemView"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "environment",
+          "items"
+        ],
+        "title": "ConfigView",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "examples": [
+              "forbidden"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "examples": [
+              "this operation needs the admin role"
+            ],
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorEnvelope": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "request_id"
+        ],
+        "title": "ErrorEnvelope",
+        "type": "object"
+      },
+      "FixtureSession": {
+        "properties": {
+          "api_key": {
+            "description": "Fixture mode only. Never returned when fixture_mode is off.",
+            "title": "Api Key",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "role",
+          "api_key"
+        ],
+        "title": "FixtureSession",
+        "type": "object"
+      },
+      "FlagUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "examples": [
+              true
+            ],
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "FlagUpdate",
+        "type": "object"
+      },
+      "FlagView": {
+        "properties": {
+          "default": {
+            "title": "Default",
+            "type": "boolean"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "key": {
+            "examples": [
+              "audit_export"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "source": {
+            "description": "platform default or tenant override",
+            "examples": [
+              "tenant override"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "enabled",
+          "default",
+          "source"
+        ],
+        "title": "FlagView",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "ProbeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "behaviour": {
+            "description": "Simulated downstream: ok, slow (past the deadline), flaky (first attempt fails), fail (always).",
+            "enum": [
+              "ok",
+              "slow",
+              "flaky",
+              "fail"
+            ],
+            "examples": [
+              "flaky"
+            ],
+            "title": "Behaviour",
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "read",
+              "write"
+            ],
+            "examples": [
+              "write"
+            ],
+            "title": "Operation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "behaviour",
+          "operation"
+        ],
+        "title": "ProbeRequest",
+        "type": "object"
+      },
+      "ProbeResult": {
+        "properties": {
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "elapsed_ms": {
+            "title": "Elapsed Ms",
+            "type": "number"
+          },
+          "next_step": {
+            "title": "Next Step",
+            "type": "string"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "retryable": {
+            "title": "Retryable",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "operation",
+          "attempts",
+          "elapsed_ms",
+          "code",
+          "retryable",
+          "next_step"
+        ],
+        "title": "ProbeResult",
+        "type": "object"
+      },
+      "PurposesView": {
+        "properties": {
+          "header": {
+            "default": "X-Purpose",
+            "description": "Send the chosen value in this header on data-access requests.",
+            "title": "Header",
+            "type": "string"
+          },
+          "purposes": {
+            "description": "Allowed purposes of use for this tenant. Empty means none are permitted.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Purposes",
+            "type": "array"
+          },
+          "tenant_id": {
+            "examples": [
+              "acme"
+            ],
+            "title": "Tenant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "purposes"
+        ],
+        "title": "PurposesView",
+        "type": "object"
+      },
+      "RateLimitView": {
+        "properties": {
+          "caller": {
+            "$ref": "#/components/schemas/BucketView"
+          },
+          "tenant": {
+            "$ref": "#/components/schemas/BucketView"
+          }
+        },
+        "required": [
+          "tenant",
+          "caller"
+        ],
+        "title": "RateLimitView",
+        "type": "object"
+      },
+      "ReadyView": {
+        "properties": {
+          "checks": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Checks",
+            "type": "object"
+          },
+          "environment": {
+            "title": "Environment",
+            "type": "string"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ready",
+          "checks",
+          "environment",
+          "version"
+        ],
+        "title": "ReadyView",
+        "type": "object"
+      },
+      "ResourceCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "Resource kind, lowercase with underscores.",
+            "examples": [
+              "service"
+            ],
+            "pattern": "^[a-z][a-z_]{1,39}$",
+            "title": "Kind",
+            "type": "string"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Up to ten short string labels.",
+            "examples": [
+              {
+                "tier": "gold"
+              }
+            ],
+            "maxProperties": 10,
+            "title": "Labels",
+            "type": "object"
+          },
+          "name": {
+            "examples": [
+              "Checkout API"
+            ],
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "name"
+        ],
+        "title": "ResourceCreate",
+        "type": "object"
+      },
+      "ResourceUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "examples": [
+              "Checkout API v2"
+            ],
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "ResourceUpdate",
+        "type": "object"
+      },
+      "ResourceView": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "examples": [
+              "6f1c2a0e-6d1c-4e8a-9a3b-2c1f0b7d1e11"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "tenant_id": {
+            "examples": [
+              "acme"
+            ],
+            "title": "Tenant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "kind",
+          "name",
+          "labels",
+          "created_at"
+        ],
+        "title": "ResourceView",
+        "type": "object"
+      },
+      "SessionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "viewer",
+              "admin"
+            ],
+            "examples": [
+              "admin"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "tenant": {
+            "examples": [
+              "acme"
+            ],
+            "pattern": "^[a-z][a-z0-9-]{1,30}$",
+            "title": "Tenant",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant",
+          "role"
+        ],
+        "title": "SessionRequest",
+        "type": "object"
+      },
+      "SessionView": {
+        "properties": {
+          "caller": {
+            "examples": [
+              "acme-admin"
+            ],
+            "title": "Caller",
+            "type": "string"
+          },
+          "policy_version": {
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "tenant_id": {
+            "examples": [
+              "acme"
+            ],
+            "title": "Tenant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "caller",
+          "role",
+          "policy_version",
+          "request_id"
+        ],
+        "title": "SessionView",
+        "type": "object"
+      },
+      "TenantView": {
+        "properties": {
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "display_name"
+        ],
+        "title": "TenantView",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Every /api/v1 request authenticates with an X-API-Key header. The key maps to a tenant, caller and role; no request field can change the tenant. Authenticated requests pass a per-tenant and per-caller token bucket; an empty bucket returns 429 with Retry-After. Resources requests also require an X-Purpose header from the tenant's allowlist; a missing or disallowed purpose is a 422. Mutations, data reads and refusals write an audit event in the same transaction. Error bodies use {error: {code, message}, request_id}. Fixture endpoints exist only when fixture_mode is on.",
+    "summary": "Tenant identity, tenant-scoped data, configuration overlays, feature flags, audit and health.",
+    "title": "P47 Enterprise Platform Foundation API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/audit": {
+      "get": {
+        "operationId": "audit_api_v1_audit_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Action prefix, e.g. resource.",
+            "in": "query",
+            "name": "action",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Action prefix, e.g. resource.",
+              "title": "Action"
+            }
+          },
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AuditEventView"
+                  },
+                  "title": "Response Audit Api V1 Audit Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "The caller's tenant audit trail",
+        "tags": [
+          "Audit"
+        ]
+      }
+    },
+    "/api/v1/code/{module}": {
+      "get": {
+        "operationId": "code_api_v1_code__module__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "module",
+            "required": true,
+            "schema": {
+              "title": "Module",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Code Api V1 Code  Module  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Allowlisted source of one platform module",
+        "tags": [
+          "Knowledge"
+        ]
+      }
+    },
+    "/api/v1/config/effective": {
+      "get": {
+        "operationId": "config_effective_api_v1_config_effective_get",
+        "parameters": [
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Effective configuration with provenance (admin)",
+        "tags": [
+          "Configuration"
+        ]
+      }
+    },
+    "/api/v1/fixtures/session": {
+      "post": {
+        "description": "Returns the configured local key for one tenant and role. Disabled outside fixture mode.",
+        "operationId": "fixture_session_api_v1_fixtures_session_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixtureSession"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fixture identity for a tenant and role (fixture mode only)",
+        "tags": [
+          "Fixtures"
+        ]
+      }
+    },
+    "/api/v1/fixtures/tenants": {
+      "get": {
+        "operationId": "fixture_tenants_api_v1_fixtures_tenants_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Fixture Tenants Api V1 Fixtures Tenants Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Fixture tenants and roles (fixture mode only)",
+        "tags": [
+          "Fixtures"
+        ]
+      }
+    },
+    "/api/v1/flags": {
+      "get": {
+        "operationId": "list_flags_api_v1_flags_get",
+        "parameters": [
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FlagView"
+                  },
+                  "title": "Response List Flags Api V1 Flags Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Effective flags for the caller's tenant",
+        "tags": [
+          "Feature Flags"
+        ]
+      }
+    },
+    "/api/v1/flags/{flag_key}": {
+      "put": {
+        "operationId": "set_flag_api_v1_flags__flag_key__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "flag_key",
+            "required": true,
+            "schema": {
+              "title": "Flag Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlagUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlagView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Flag is not declared in configuration"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set a tenant flag override (admin)",
+        "tags": [
+          "Feature Flags"
+        ]
+      }
+    },
+    "/api/v1/ops/metrics": {
+      "get": {
+        "description": "Counts by class, including ratelimit.allowed and ratelimit.denied.<tenant|caller>. Counters are platform-wide and carry no tenant identifiers. rate_limit_buckets is the number of live buckets.",
+        "operationId": "metrics_api_v1_ops_metrics_get",
+        "parameters": [
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Metrics Api V1 Ops Metrics Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Platform counters and rate-limit totals (admin)",
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/ops/traces": {
+      "get": {
+        "operationId": "traces_api_v1_ops_traces_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Traces Api V1 Ops Traces Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recent spans for the caller's tenant (admin)",
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/probes/dependency": {
+      "post": {
+        "description": "Runs one call through the resilience policy. Reads retry within one deadline. Writes are attempted once and a timeout reports unknown_remote_outcome. Gated by the dependency_probe flag.",
+        "operationId": "dependency_probe_api_v1_probes_dependency_post",
+        "parameters": [
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProbeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProbeResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run the dependency policy against a simulated downstream",
+        "tags": [
+          "Resilience"
+        ]
+      }
+    },
+    "/api/v1/purposes": {
+      "get": {
+        "description": "Send one of these values in the X-Purpose header on Resources requests. A tenant with no entry gets an empty list, so its data access is refused.",
+        "operationId": "purposes_api_v1_purposes_get",
+        "parameters": [
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurposesView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Purposes of use allowed for the caller's tenant",
+        "tags": [
+          "Session"
+        ]
+      }
+    },
+    "/api/v1/rate-limit": {
+      "get": {
+        "description": "Both buckets as they stand after this request, without spending a token. An empty bucket makes the next request return 429 with Retry-After in seconds.",
+        "operationId": "rate_limit_state_api_v1_rate_limit_get",
+        "parameters": [
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Rate-limit state for the caller's tenant and caller",
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/resources": {
+      "get": {
+        "operationId": "list_resources_api_v1_resources_get",
+        "parameters": [
+          {
+            "description": "Purpose of use for this data access. Required on every Resources request and must be on the tenant's allowlist (see GET /api/v1/purposes). Recorded in the audit event.",
+            "in": "header",
+            "name": "X-Purpose",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Purpose of use for this data access. Required on every Resources request and must be on the tenant's allowlist (see GET /api/v1/purposes). Recorded in the audit event.",
+              "title": "X-Purpose"
+            }
+          },
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ResourceView"
+                  },
+                  "title": "Response List Resources Api V1 Resources Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "X-Purpose missing or not on the tenant's allowlist"
+          }
+        },
+        "summary": "List the caller's resources (purpose of use required)",
+        "tags": [
+          "Resources"
+        ]
+      },
+      "post": {
+        "operationId": "create_resource_api_v1_resources_post",
+        "parameters": [
+          {
+            "description": "8 to 128 characters from A-Z a-z 0-9 . _ -",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "8 to 128 characters from A-Z a-z 0-9 . _ -",
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "description": "Purpose of use for this data access. Required on every Resources request and must be on the tenant's allowlist (see GET /api/v1/purposes). Recorded in the audit event.",
+            "in": "header",
+            "name": "X-Purpose",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Purpose of use for this data access. Required on every Resources request and must be on the tenant's allowlist (see GET /api/v1/purposes). Recorded in the audit event.",
+              "title": "X-Purpose"
+            }
+          },
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResourceCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Idempotency key reused with a different body"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "X-Purpose missing or not on the tenant's allowlist"
+          }
+        },
+        "summary": "Create a resource (admin); Idempotency-Key makes retries safe; purpose of use required",
+        "tags": [
+          "Resources"
+        ]
+      }
+    },
+    "/api/v1/resources/{resource_id}": {
+      "delete": {
+        "operationId": "delete_resource_api_v1_resources__resource_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource_id",
+            "required": true,
+            "schema": {
+              "title": "Resource Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Purpose of use for this data access. Required on every Resources request and must be on the tenant's allowlist (see GET /api/v1/purposes). Recorded in the audit event.",
+            "in": "header",
+            "name": "X-Purpose",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Purpose of use for this data access. Required on every Resources request and must be on the tenant's allowlist (see GET /api/v1/purposes). Recorded in the audit event.",
+              "title": "X-Purpose"
+            }
+          },
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "X-Purpose missing or not on the tenant's allowlist"
+          }
+        },
+        "summary": "Delete a resource (admin; purpose of use required)",
+        "tags": [
+          "Resources"
+        ]
+      },
+      "get": {
+        "operationId": "get_resource_api_v1_resources__resource_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource_id",
+            "required": true,
+            "schema": {
+              "title": "Resource Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Purpose of use for this data access. Required on every Resources request and must be on the tenant's allowlist (see GET /api/v1/purposes). Recorded in the audit event.",
+            "in": "header",
+            "name": "X-Purpose",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Purpose of use for this data access. Required on every Resources request and must be on the tenant's allowlist (see GET /api/v1/purposes). Recorded in the audit event.",
+              "title": "X-Purpose"
+            }
+          },
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not in this tenant (also for other tenants' ids)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "X-Purpose missing or not on the tenant's allowlist"
+          }
+        },
+        "summary": "Read one resource in the caller's tenant (purpose of use required)",
+        "tags": [
+          "Resources"
+        ]
+      },
+      "patch": {
+        "operationId": "rename_resource_api_v1_resources__resource_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource_id",
+            "required": true,
+            "schema": {
+              "title": "Resource Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Purpose of use for this data access. Required on every Resources request and must be on the tenant's allowlist (see GET /api/v1/purposes). Recorded in the audit event.",
+            "in": "header",
+            "name": "X-Purpose",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Purpose of use for this data access. Required on every Resources request and must be on the tenant's allowlist (see GET /api/v1/purposes). Recorded in the audit event.",
+              "title": "X-Purpose"
+            }
+          },
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResourceUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "X-Purpose missing or not on the tenant's allowlist"
+          }
+        },
+        "summary": "Rename a resource (admin; purpose of use required)",
+        "tags": [
+          "Resources"
+        ]
+      }
+    },
+    "/api/v1/session": {
+      "get": {
+        "operationId": "session_api_v1_session_get",
+        "parameters": [
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "The identity context for this API key",
+        "tags": [
+          "Session"
+        ]
+      }
+    },
+    "/api/v1/tenants": {
+      "get": {
+        "operationId": "tenants_api_v1_tenants_get",
+        "parameters": [
+          {
+            "description": "Identity key from AUTH_KEYS.",
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identity key from AUTH_KEYS.",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TenantView"
+                  },
+                  "title": "Response Tenants Api V1 Tenants Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tenants visible to the caller (its own only)",
+        "tags": [
+          "Session"
+        ]
+      }
+    },
+    "/health/live": {
+      "get": {
+        "operationId": "live_health_live_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Live Health Live Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness: the process answers",
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Readiness: database reachable and schema applied",
+        "tags": [
+          "Operations"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "Identity context of the caller. The tenant comes from the API key only. Lists the purposes of use the tenant may declare.",
+      "name": "Session"
+    },
+    {
+      "description": "Tenant-scoped resources. Each request declares an X-Purpose. Cross-tenant access returns not_found and is audited.",
+      "name": "Resources"
+    },
+    {
+      "description": "Global defaults from configuration with per-tenant overrides.",
+      "name": "Feature Flags"
+    },
+    {
+      "description": "The tenant's audit trail. Every mutation and refusal appears here.",
+      "name": "Audit"
+    },
+    {
+      "description": "Effective configuration with the layer each value came from.",
+      "name": "Configuration"
+    },
+    {
+      "description": "Dependency probe that demonstrates deadlines, retries and unknown outcomes.",
+      "name": "Resilience"
+    },
+    {
+      "description": "Health, readiness, platform counters, rate-limit state and tenant-filtered traces.",
+      "name": "Operations"
+    },
+    {
+      "description": "Allowlisted source for the learning UI.",
+      "name": "Knowledge"
+    },
+    {
+      "description": "Fixture mode only (local demonstration). Returns 404 when disabled.",
+      "name": "Fixtures"
+    }
+  ]
+}

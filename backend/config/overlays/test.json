@@ -1,0 +1,5 @@
+{
+  "security": {"fixture_mode": true},
+  "limits": {"request_deadline_ms": 80, "retry_max_attempts": 2},
+  "flags": {"defaults": {"dependency_probe": true}}
+}

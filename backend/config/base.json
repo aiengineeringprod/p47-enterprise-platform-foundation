@@ -1,0 +1,17 @@
+{
+  "service": {"name": "p47-enterprise-platform", "version": "1.0.0"},
+  "security": {"fixture_mode": false, "policy_version": "2026-12-03.1", "min_key_length": 24},
+  "limits": {"request_deadline_ms": 500, "retry_max_attempts": 2, "max_body_bytes": 16384, "trace_buffer_size": 200},
+  "rate_limits": {
+    "tenant": {"capacity": 200, "refill_per_second": 50},
+    "caller": {"capacity": 60, "refill_per_second": 10}
+  },
+  "purposes": {
+    "allowlist": {
+      "acme": ["service_operations", "customer_support", "audit_review"],
+      "globex": ["research", "service_operations"],
+      "initech": ["service_operations"]
+    }
+  },
+  "flags": {"defaults": {"dependency_probe": false, "audit_export": false, "tenant_switcher": true}}
+}

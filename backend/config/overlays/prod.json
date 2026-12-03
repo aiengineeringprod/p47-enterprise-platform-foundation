@@ -1,0 +1,6 @@
+{
+  "security": {"fixture_mode": false},
+  "limits": {"request_deadline_ms": 300, "retry_max_attempts": 1},
+  "rate_limits": {"caller": {"capacity": 30, "refill_per_second": 5}},
+  "flags": {"defaults": {"audit_export": true}}
+}

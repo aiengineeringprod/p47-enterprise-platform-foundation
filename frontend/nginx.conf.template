@@ -1,0 +1,27 @@
+# Keep the scheme the ingress reported. Fall back to this hop's scheme only when nothing was forwarded.
+map $http_x_forwarded_proto $fwd_proto {
+    default $http_x_forwarded_proto;
+    ""      $scheme;
+}
+
+server {
+    listen 8080;
+    server_tokens off;
+    root /usr/share/nginx/html;
+    client_max_body_size 64k;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    # Same-origin proxy to the API. The API's origin and host allowlists see the browser origin as
+    # Origin and the upstream name as Host; both are listed in ALLOWED_ORIGINS and ALLOWED_HOSTS.
+    location ~ ^/(api/|health/|openapi.json|docs) {
+        proxy_pass ${BACKEND_UPSTREAM};
+        proxy_ssl_server_name on;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header X-Forwarded-Proto $fwd_proto;
+        proxy_buffering off;
+        proxy_read_timeout 130s;
+    }
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

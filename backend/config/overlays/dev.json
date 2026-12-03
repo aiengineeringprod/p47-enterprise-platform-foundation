@@ -1,0 +1,4 @@
+{
+  "security": {"fixture_mode": true},
+  "flags": {"defaults": {"dependency_probe": true}}
+}

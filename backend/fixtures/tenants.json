@@ -1,0 +1,32 @@
+{
+  "note": "Fixture data for local demonstration only. Fixed ids keep re-seeding idempotent. No real customer data.",
+  "tenants": [
+    {
+      "id": "acme",
+      "display_name": "Acme Retail",
+      "resources": [
+        {"id": "6f1c2a0e-6d1c-4e8a-9a3b-2c1f0b7d1e11", "kind": "service", "name": "Checkout API", "labels": {"tier": "gold"}},
+        {"id": "6f1c2a0e-6d1c-4e8a-9a3b-2c1f0b7d1e12", "kind": "policy", "name": "Refund policy v3", "labels": {"owner": "finance"}},
+        {"id": "6f1c2a0e-6d1c-4e8a-9a3b-2c1f0b7d1e13", "kind": "agent", "name": "Returns triage agent", "labels": {"env": "fixture"}}
+      ],
+      "flag_overrides": {"audit_export": true}
+    },
+    {
+      "id": "globex",
+      "display_name": "Globex Labs",
+      "resources": [
+        {"id": "7a2d3b1f-7e2d-4f9b-8b4c-3d2e1c8e2f21", "kind": "service", "name": "Lab scheduler", "labels": {"tier": "silver"}},
+        {"id": "7a2d3b1f-7e2d-4f9b-8b4c-3d2e1c8e2f22", "kind": "dataset", "name": "Instrument readings", "labels": {"classification": "internal"}}
+      ],
+      "flag_overrides": {"dependency_probe": false}
+    },
+    {
+      "id": "initech",
+      "display_name": "Initech Services",
+      "resources": [
+        {"id": "8b3e4c2a-8f3e-4a0c-9c5d-4e3f2d9f3a31", "kind": "service", "name": "Ticket router", "labels": {"tier": "bronze"}}
+      ],
+      "flag_overrides": {}
+    }
+  ]
+}
