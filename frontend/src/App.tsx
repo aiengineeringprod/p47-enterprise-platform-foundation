@@ -7,12 +7,13 @@ import ConfigHealth from "./ConfigHealth";
 import FeatureFlags from "./FeatureFlags";
 import Knowledge from "./Knowledge";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
 import TenantWorkspace from "./TenantWorkspace";
 import type { Connection } from "./types-connection";
 import type { Role, SessionInfo, TenantInfo } from "./types";
 
 const workspacePages = ["Tenant Workspace", "Audit Trail", "Feature Flags", "Config & Health"];
-const knowledgePages = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const knowledgePages = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const pageIcons: Record<string, typeof Info> = {
   "Tenant Workspace": Network, "Audit Trail": ScrollText, "Feature Flags": FlagIcon, "Config & Health": Settings2,
   "About this Project": Info, "Code Explained": Code2, "Tools & Frameworks": Layers,
@@ -99,7 +100,8 @@ export default function App() {
             <Knowledge page={page} module={module} setModule={setModule} />
           )}
           {page === "API Explorer" && <ApiExplorer />}
-          {page === "Check My Understanding" && <Quiz />}
+          {page === "From the Book" && <BookLink />}
+        {page === "Check My Understanding" && <Quiz />}
         </main>
       </div>
     </div>
