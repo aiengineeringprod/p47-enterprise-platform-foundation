@@ -1,5 +1,44 @@
 # Verification report
 
+## Current fixture Compose/browser release
+
+Run date: 2026-12-05. Namespace: `ci-p47-efc3996e2174`.
+Source SHA-256: `2efd68506be9ffa6470531e6c6cda88dbb42e24d9b7c028a18d8e8fd9d006f55`.
+The fingerprint matched before/after verification.
+
+| Check | Result |
+|---|---|
+| Compose configuration, image builds and readiness | passed |
+| Backend tests, including forced-RLS isolation | **134 passed, zero skipped** |
+| Frontend tests/build/type check | **16 passed, zero skipped** |
+| Chromium browser scenarios | **4 passed, zero skipped** |
+| Public readiness, OpenAPI and Swagger | passed; **18 paths** |
+| Owned stack and temporary-volume cleanup | passed |
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p47 --browser
+```
+
+When example identities are empty, the standalone CI runner generates fresh
+admin/viewer identities for Acme, Globex and Initech, matching the documented
+development setup. Explicit identity mappings are retained. CI never reads or
+overwrites the local `.env`; fixture session discovery remains disabled outside
+fixture mode.
+
+Browser scenarios now verify Acme-to-Globex switching and cross-tenant refusal,
+audit/flags/config navigation, Knowledge Base menu order, quiz grading and the
+live API Explorer. The [working container screenshot](screenshots/container-tenant-boundary.png)
+shows the current purpose-aware UI and refusal. The earlier screenshot set remains
+historical and was not regenerated wholesale.
+[JSON/log evidence](../../../quality/ci-checks/p47-browser-release/results.json)
+records the source and successful cleanup.
+
+This was a fixture working-tree run with a fresh non-superuser database owner,
+not a clean-checkout reproduction, hosted Actions run or independent acceptance.
+Existing volumes/roles were not migrated or deleted. Azure/Entra integrations,
+multi-replica limits, load thresholds, immutable audit export and production
+sign-off remain open.
+
 ## Portable Compose CI campaign
 
 The CI campaign exposed two container-only mismatches: the database owner was a
@@ -75,7 +114,7 @@ Latency was not re-measured in this change. The earlier figures in this document
 | 7. Health, readiness and metrics | Health tests; `/api/v1/ops/metrics` with rate-limit counters |
 | 8. Deterministic fixtures | `backend/fixtures/tenants.json` with fixed ids; `dependency` behaviours `ok`, `slow`, `flaky`, `fail` |
 
-## Not verified
+## Not verified during the historical native run
 - Docker Compose: `docker compose config`, `docker compose up --build -d` and the nginx-served UI were **not run**.
 - The browser end-to-end suite (Playwright) was **not run** against this change. The screenshots in `docs/screenshots/` were **not regenerated**, so they show the UI before the purpose selector, the purpose column and the rate-limit card.
 - The UI was typechecked and built, and its logic tests pass. The rendered page was not exercised in a browser.

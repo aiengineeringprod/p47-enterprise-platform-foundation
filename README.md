@@ -43,6 +43,11 @@ cd frontend && npm ci && npm run build && npm run preview   # UI on 127.0.0.1:52
 
 ## Screenshots
 
+Current fixture Compose browser capture: [tenant switch and cross-tenant refusal](docs/screenshots/container-tenant-boundary.png).
+Portable CI generates fresh admin/viewer identities for all three demonstration
+tenants when `.env.example` has no configured identities. Explicit identity mappings
+are preserved; the actual local `.env` is never read or changed.
+
 | Tenant workspace | Refusal across the boundary |
 |---|---|
 | ![Tenant workspace](docs/screenshots/tenant-workspace-acme.png) | ![Cross-tenant refusal](docs/screenshots/tenant-workspace-globex-refusal.png) |
@@ -174,12 +179,12 @@ The [Compose CI workflow](.github/workflows/compose-ci.yml) runs on pull request
 pushes to `main`/`master`, and manual dispatch. It builds images, executes backend
 and frontend tests, starts a fresh fixture stack, and checks readiness, OpenAPI
 and Swagger through the UI proxy.
-Browser scenarios are not part of this project's baseline CI gate.
+This project also runs Playwright scenarios; install frontend dependencies and Chromium before running locally.
 
 Run the same checks from this project directory:
 
 ```bash
-python3 .github/scripts/compose_ci.py --project-id p47
+python3 .github/scripts/compose_ci.py --project-id p47 --browser
 ```
 
 CI generates temporary credentials from `.env.example`; it does not read or

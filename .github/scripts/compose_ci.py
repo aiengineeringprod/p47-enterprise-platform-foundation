@@ -42,7 +42,10 @@ def fixture_environment(example: str, compose: str, project_id: str) -> dict[str
         identities = json.loads(original["AUTH_KEYS"])
         if project_id == "p47" and identities == {}:
             # P47 intentionally ships no principals; CI uses its documented development roles.
-            identities = {"ci-admin": {"tenant_id": "acme", "caller": "ci-admin", "role": "admin"}}
+            identities = {
+                f"ci-{tenant}-{role}": {"tenant_id": tenant, "caller": f"{tenant}-{role}", "role": role}
+                for tenant in ('acme', 'globex', 'initech') for role in ('admin', 'viewer')
+            }
         if not isinstance(identities, dict) or not identities:
             raise ValueError("AUTH_KEYS must define CI principals")
         generated = {}
