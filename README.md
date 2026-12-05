@@ -17,8 +17,17 @@ open http://127.0.0.1:5247                   # the workspace UI (nginx serves it
 Ports: UI `127.0.0.1:5247`, API `127.0.0.1:8247` (Swagger at `/docs`, spec at `/openapi.json`), PostgreSQL internal to Compose.
 Tests in containers: `docker compose --profile test run --rm tests` and `docker compose --profile test run --rm ui-tests`.
 
-> **Status:** Compose was **not run** in the verification for this project because the Docker engine did not respond on the
-> build machine. The commands above are the intended path and are unverified. See `docs/verification.md`.
+> **Verification:** fresh fixture-only Compose CI results are kept separately from
+> historical native results in [the verification report](docs/verification.md).
+> CI presence is not a hosted Actions run or live Azure verification.
+
+New Compose databases bootstrap `p47` as a **non-superuser, non-BYPASSRLS owner**;
+the `postgres` administrator uses a separate `POSTGRES_ADMIN_PASSWORD`. The API
+receives only the application connection, so forced RLS applies to its owner role.
+If `.env` already exists, add a fresh administrator password without regenerating
+existing application keys/passwords. Existing volumes retain their previous roles:
+back up and migrate credentials/ownership explicitly, or use a new Compose namespace
+for a fresh database. Do not delete existing volumes to apply this change.
 
 ## Native run (what was verified)
 
@@ -157,3 +166,27 @@ colon-free copy avoids this. The verification run did that.
 - `docs/ADR/0001` to `0003`
 - `api/openapi.json` (exported from the application code; equal to the live spec)
 - `deploy/init.sql` (schema), `deploy/azure/` (template, not validated)
+
+<!-- COMPOSE_CI:START -->
+## Portable Compose CI
+
+The [Compose CI workflow](.github/workflows/compose-ci.yml) runs on pull requests,
+pushes to `main`/`master`, and manual dispatch. It builds images, executes backend
+and frontend tests, starts a fresh fixture stack, and checks readiness, OpenAPI
+and Swagger through the UI proxy.
+Browser scenarios are not part of this project's baseline CI gate.
+
+Run the same checks from this project directory:
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p47
+```
+
+CI generates temporary credentials from `.env.example`; it does not read or
+overwrite your `.env`. It removes only its own temporary Compose stack and volumes.
+Safe summaries, redacted logs and available browser screenshots are written to
+`ci-artifacts/` (git-ignored). No Azure credentials or paid model calls are required.
+
+Workflow presence/configuration validation is not a hosted CI success claim,
+live Azure verification or production certification.
+<!-- COMPOSE_CI:END -->

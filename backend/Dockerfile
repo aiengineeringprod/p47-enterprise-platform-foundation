@@ -1,14 +1,15 @@
 FROM python:3.11-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-WORKDIR /app
-COPY pyproject.toml .
-COPY app ./app
-COPY config ./config
-COPY fixtures ./fixtures
+WORKDIR /app/backend
+COPY backend/pyproject.toml .
+COPY backend/app ./app
+COPY backend/config ./config
+COPY backend/fixtures ./fixtures
 RUN pip install --no-cache-dir .
 
 FROM base AS test
-COPY tests ./tests
+COPY backend/tests ./tests
+COPY deploy /app/deploy
 RUN pip install --no-cache-dir '.[test]'
 CMD ["python", "-m", "pytest", "-q"]
 

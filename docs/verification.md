@@ -1,5 +1,24 @@
 # Verification report
 
+## Portable Compose CI campaign
+
+The CI campaign exposed two container-only mismatches: the database owner was a
+Docker-created superuser (which bypassed FORCE RLS), and deployment-schema tests
+could not see the repository-relative SQL path. Fresh Compose databases now
+bootstrap a non-superuser `p47` owner with a separate administrator credential.
+Backend/test images preserve the repository layout and include deployment files.
+The existing cross-tenant RLS tests remain the regression gate; no assertion is
+skipped or weakened. Existing databases and volumes are not modified by this fix.
+Current CI reports are retained under the portfolio's `quality/ci-checks/`.
+
+Fresh fixture-mode Compose results: **134 backend tests** (including the existing
+FORCE RLS isolation/refusal cases), **16 frontend tests**, image builds, service
+readiness, public OpenAPI and Swagger all passed. See the
+[CI evidence](../../../quality/ci-checks/20261205T012951Z/results.json).
+This campaign did not run P47 browser scenarios, hosted GitHub Actions or live Azure.
+
+## Historical native verification
+
 Environment: macOS (darwin), Python 3.14 venv in a scratch folder, Node 26, and a scratch PostgreSQL 18 cluster on
 `127.0.0.1:55591` (TCP only, role `p47` is a non-superuser owner, as the RLS design requires). Docker Compose was **not
 run** in this verification (it was held back on purpose, because another process was running compose sweeps against this
